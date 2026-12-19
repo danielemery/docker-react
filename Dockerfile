@@ -1,7 +1,12 @@
-FROM node:24.18.0 AS node
+FROM node:26.15.1 AS node
 
 FROM nginx:1.31.11
 ARG DOCKER_REACT_VERSION
+
+# The node binary links against libatomic, which the nginx image doesn't ship.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends libatomic1 \
+  && rm -rf /var/lib/apt/lists/*
 
 # Grab and link the node binaries from the node image.
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
