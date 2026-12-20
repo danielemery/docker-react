@@ -32,7 +32,10 @@ const APP_IMAGE = 'docker-react-e2e-app:local';
 const CONTAINER = 'docker-react-e2e';
 const API_URL = 'https://x.test';
 const HOST_PORT = 8099;
-const ZOD_VERSION = '4.4.3';
+// Install exactly what our peerDependencies ask of a real consumer.
+const ZOD_VERSION = JSON.parse(
+  await fs.readFile(path.join(REPO, 'package.json'), 'utf8'),
+).peerDependencies.zod;
 
 function run(cmd, args, opts = {}) {
   console.log(`$ ${cmd} ${args.join(' ')}${opts.cwd ? `  (in ${opts.cwd})` : ''}`);

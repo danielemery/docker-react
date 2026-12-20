@@ -63,7 +63,7 @@ The manual steps are documented below for reference and to show what `init` prod
 1. Install `docker-react` and `zod` (zod version should match the peer dependency version exactly)
 
    ```sh
-   npm i -S docker-react zod@4.4.3
+   npm i -S docker-react zod@4.6.7
    ```
 
 2. Create environment variable schema (`init` scaffolds this for you; currently only Zod is supported, others may follow)

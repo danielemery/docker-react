@@ -8,6 +8,14 @@
       "matchStrings": ["NODE_VERSION:\\s*(?<currentValue>[^\\s]+)"],
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep the README install command in step with the zod peer dependency",
+      "managerFilePatterns": ["/^README\\.md$/"],
+      "matchStrings": ["npm i -S docker-react zod@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "zod",
+      "datasourceTemplate": "npm"
     }
   ],
   "packageRules": [
