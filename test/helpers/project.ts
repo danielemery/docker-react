@@ -64,7 +64,7 @@ export function buildCtx(
     pkg,
     options,
     selfVersion: '1.1.0',
-    requiredZodVersion: '4.4.3',
+    requiredZodVersion: '4.0.0',
     ...overrides,
   };
 }
