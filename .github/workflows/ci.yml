@@ -131,7 +131,7 @@ jobs:
         if: steps.version.outputs.is_valid == 'true'
 
       - name: set package json version
-        uses: jaywcjlove/github-action-package@main
+        uses: jaywcjlove/github-action-package@80422aa6ff92d94694afcec1f9ddda84f41ed160 # v2.1.0
         with:
           data: |
             {
